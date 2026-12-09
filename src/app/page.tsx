@@ -281,7 +281,7 @@ export default function Home() {
                 }}
               >
                 <Image
-                  src="/android-chrome-192x192.png"
+                  src="/icon.png"
                   alt=""
                   width={30}
                   height={30}
@@ -326,13 +326,13 @@ export default function Home() {
               </Box>
               <Button
                 component="a"
-                href="#contact"
+                href="/sign-in"
                 variant="contained"
                 color="primary"
                 size="small"
                 endIcon={<ArrowOutwardRounded />}
               >
-                Talk to our team
+                Sign in
               </Button>
             </Stack>
           </Stack>
@@ -403,12 +403,12 @@ export default function Home() {
               >
                 <Button
                   component="a"
-                  href="#contact"
+                  href="/sign-in"
                   variant="contained"
                   size="large"
                   endIcon={<ArrowForwardRounded />}
                 >
-                  See Credence in action
+                  Open demo workspace
                 </Button>
                 <Button
                   component="a"

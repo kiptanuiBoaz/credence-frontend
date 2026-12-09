@@ -28,7 +28,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/app/page.tsx` contains the responsive Credence landing page and illustrative trust profile.
 - `src/app/layout.tsx` defines document metadata and loads the locally bundled Manrope font.
 - `src/app/providers.tsx` installs the MUI theme and Next.js App Router cache provider.
-- `src/theme.ts` is the central source for palette, typography, component defaults, and shared overrides.
+- `src/theme.ts` is the central source for palette, typography, component defaults, and shared overrides.j
 - `public/` contains the supplied brand artwork and favicon files.
 
 Use the central theme for reusable visual rules; use component `sx` props for page-specific layout and responsive composition.
