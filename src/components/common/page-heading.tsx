@@ -6,6 +6,8 @@ import { Box, Button, Typography } from "@mui/material";
 import { DemoRole, sectionLabels } from "@/lib/demo-auth";
 import { Stack } from "@/components/flex-stack";
 
+const sectionTitleMap = new Map<string, string>(Object.entries(sectionLabels));
+
 export function PageHeading({
   section,
   role,
@@ -19,7 +21,7 @@ export function PageHeading({
     ? isCreator
       ? "Your creator snapshot"
       : "Good morning, Maya"
-    : sectionLabels[section] || "Workspace";
+    : sectionTitleMap.get(section) || "Workspace";
   const subtitles: Record<string, string> = {
     overview: "Your team’s research and creator activity, all in one place.",
     discover:
