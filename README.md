@@ -1,37 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Credence Frontend
 
-## Getting Started
+The Credence landing page and initial UI foundation, built with the Next.js App Router, TypeScript, and Material UI.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20.9 or newer
+- npm
+
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` starts the local development server.
+- `npm run build` creates an optimized production build.
+- `npm start` serves a production build.
+- `npm run lint` runs ESLint.
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/page.tsx` contains the responsive Credence landing page and illustrative trust profile.
+- `src/app/layout.tsx` defines document metadata and loads the locally bundled Manrope font.
+- `src/app/providers.tsx` installs the MUI theme and Next.js App Router cache provider.
+- `src/theme.ts` is the central source for palette, typography, component defaults, and shared overrides.
+- `public/` contains the supplied brand artwork and favicon files.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Use the central theme for reusable visual rules; use component `sx` props for page-specific layout and responsive composition.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Product Data
 
-## Deploy on Vercel
+All business names, verification states, trust scores, and risk signals shown on the landing page are sample presentation data. No backend or external data provider is connected. The contact email `hello@credence.example` is a placeholder and must be replaced before launch.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Branding
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# credence-frontend
+The header/footer use `public/android-chrome-192x192.png`. Next metadata points browser and Apple touch icons to the supplied assets in `public/`.

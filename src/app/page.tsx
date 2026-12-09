@@ -5,9 +5,9 @@ import FingerprintRounded from "@mui/icons-material/FingerprintRounded";
 import GppGoodRounded from "@mui/icons-material/GppGoodRounded";
 import InsightsRounded from "@mui/icons-material/InsightsRounded";
 import LanguageRounded from "@mui/icons-material/LanguageRounded";
-import LockRounded from "@mui/icons-material/LockRounded";
 import NorthEastRounded from "@mui/icons-material/NorthEastRounded";
 import VerifiedRounded from "@mui/icons-material/VerifiedRounded";
+import Image from "next/image";
 import {
   Avatar,
   Box,
@@ -89,7 +89,12 @@ function TrustProfile() {
           <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
             <Avatar
               variant="rounded"
-              sx={{ width: 44, height: 44, bgcolor: "#edf3e8", color: "primary.main" }}
+              sx={{
+                width: 44,
+                height: 44,
+                bgcolor: "#edf3e8",
+                color: "primary.main",
+              }}
             >
               <LanguageRounded />
             </Avatar>
@@ -151,9 +156,13 @@ function TrustProfile() {
               sx={{ mb: 1 }}
             />
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-              A clear profile, built from reliable sources and refreshed as things change.
+              A clear profile, built from reliable sources and refreshed as
+              things change.
             </Typography>
-            <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.75 }}>
+            <Stack
+              direction="row"
+              sx={{ justifyContent: "space-between", mb: 0.75 }}
+            >
               <Typography variant="caption" color="text.secondary">
                 Profile confidence
               </Typography>
@@ -173,12 +182,21 @@ function TrustProfile() {
 
         <Stack spacing={1.5} sx={{ pt: 2.25 }}>
           {signals.map(({ label, detail, icon: Icon }) => (
-            <Stack key={label} direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+            <Stack
+              key={label}
+              direction="row"
+              spacing={1.25}
+              sx={{ alignItems: "center" }}
+            >
               <Icon sx={{ color: "success.main", fontSize: 19 }} />
               <Typography variant="body2" sx={{ flex: 1, fontWeight: 650 }}>
                 {label}
               </Typography>
-              <Typography variant="caption" color="success.dark" sx={{ fontWeight: 800 }}>
+              <Typography
+                variant="caption"
+                color="success.dark"
+                sx={{ fontWeight: 800 }}
+              >
                 {detail}
               </Typography>
             </Stack>
@@ -201,11 +219,22 @@ function TrustProfile() {
           boxShadow: "0 12px 32px rgba(29, 61, 47, .1)",
         }}
       >
-        <Avatar sx={{ width: 34, height: 34, bgcolor: "secondary.light", color: "secondary.dark" }}>
+        <Avatar
+          sx={{
+            width: 34,
+            height: 34,
+            bgcolor: "secondary.light",
+            color: "secondary.dark",
+          }}
+        >
           <InsightsRounded fontSize="small" />
         </Avatar>
         <Box>
-          <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{ display: "block" }}
+          >
             Risk signals
           </Typography>
           <Typography variant="body2" sx={{ fontWeight: 800 }}>
@@ -232,7 +261,11 @@ export default function Home() {
         <Container maxWidth="lg">
           <Stack
             direction="row"
-            sx={{ alignItems: "center", justifyContent: "space-between", minHeight: 76 }}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              minHeight: 76,
+            }}
           >
             <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
               <Box
@@ -247,9 +280,18 @@ export default function Home() {
                   color: "white",
                 }}
               >
-                <LockRounded sx={{ fontSize: 17 }} />
+                <Image
+                  src="/android-chrome-192x192.png"
+                  alt=""
+                  width={30}
+                  height={30}
+                  style={{ borderRadius: 4, objectFit: "cover" }}
+                />
               </Box>
-              <Typography variant="h6" sx={{ fontWeight: 800, letterSpacing: "0" }}>
+              <Typography
+                variant="h6"
+                sx={{ fontWeight: 800, letterSpacing: "0" }}
+              >
                 credence
               </Typography>
             </Stack>
@@ -263,14 +305,22 @@ export default function Home() {
               <Box
                 component="a"
                 href="#platform"
-                sx={{ display: { xs: "none", sm: "block" }, color: "text.secondary", fontSize: 14 }}
+                sx={{
+                  display: { xs: "none", sm: "block" },
+                  color: "text.secondary",
+                  fontSize: 14,
+                }}
               >
                 Platform
               </Box>
               <Box
                 component="a"
                 href="#how-it-works"
-                sx={{ display: { xs: "none", sm: "block" }, color: "text.secondary", fontSize: 14 }}
+                sx={{
+                  display: { xs: "none", sm: "block" },
+                  color: "text.secondary",
+                  fontSize: 14,
+                }}
               >
                 How it works
               </Box>
@@ -325,18 +375,32 @@ export default function Home() {
               <Typography
                 id="hero-title"
                 variant="h1"
-                sx={{ fontSize: { xs: 42, sm: 56, md: 64 }, maxWidth: 590, mb: 2.5 }}
+                sx={{
+                  fontSize: { xs: 42, sm: 56, md: 64 },
+                  maxWidth: 590,
+                  mb: 2.5,
+                }}
               >
                 Trust that moves business forward.
               </Typography>
               <Typography
                 variant="h6"
                 color="text.secondary"
-                sx={{ maxWidth: 500, fontSize: { xs: 17, sm: 19 }, fontWeight: 450, lineHeight: 1.65 }}
+                sx={{
+                  maxWidth: 500,
+                  fontSize: { xs: 17, sm: 19 },
+                  fontWeight: 450,
+                  lineHeight: 1.65,
+                }}
               >
-                Know who you work with. Make confident decisions. Build relationships that last.
+                Know who you work with. Make confident decisions. Build
+                relationships that last.
               </Typography>
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 3.5 }}>
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                spacing={1.5}
+                sx={{ mt: 3.5 }}
+              >
                 <Button
                   component="a"
                   href="#contact"
@@ -346,12 +410,26 @@ export default function Home() {
                 >
                   See Credence in action
                 </Button>
-                <Button component="a" href="#platform" variant="text" size="large" color="inherit">
+                <Button
+                  component="a"
+                  href="#platform"
+                  variant="text"
+                  size="large"
+                  color="inherit"
+                >
                   Explore the platform
                 </Button>
               </Stack>
-              <Stack direction="row" spacing={1} sx={{ alignItems: "center", mt: 3.5 }}>
-                <Stack direction="row" spacing={-0.8} sx={{ alignItems: "center" }}>
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{ alignItems: "center", mt: 3.5 }}
+              >
+                <Stack
+                  direction="row"
+                  spacing={-0.8}
+                  sx={{ alignItems: "center" }}
+                >
                   {[
                     ["#e6c6a9", "AM"],
                     ["#b8cdb8", "JR"],
@@ -383,14 +461,22 @@ export default function Home() {
         </Container>
       </Box>
 
-      <Box component="section" aria-label="Trusted across industries" sx={{ bgcolor: "#fff", py: 3.5 }}>
+      <Box
+        component="section"
+        aria-label="Trusted across industries"
+        sx={{ bgcolor: "#fff", py: 3.5 }}
+      >
         <Container maxWidth="lg">
           <Stack
             direction={{ xs: "column", sm: "row" }}
             spacing={{ xs: 2, sm: 3 }}
             sx={{ alignItems: "center", justifyContent: "space-between" }}
           >
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ fontWeight: 700 }}
+            >
               A CLEARER STANDARD FOR
             </Typography>
             {[
@@ -412,17 +498,36 @@ export default function Home() {
         </Container>
       </Box>
 
-      <Box component="section" id="platform" aria-labelledby="platform-title" sx={{ py: { xs: 9, md: 13 } }}>
+      <Box
+        component="section"
+        id="platform"
+        aria-labelledby="platform-title"
+        sx={{ py: { xs: 9, md: 13 } }}
+      >
         <Container maxWidth="lg">
           <Box sx={{ maxWidth: 700, mb: 6 }}>
-            <Typography variant="overline" color="primary.main" sx={{ fontWeight: 800, letterSpacing: "0.1em" }}>
+            <Typography
+              variant="overline"
+              color="primary.main"
+              sx={{ fontWeight: 800, letterSpacing: "0.1em" }}
+            >
               CLARITY AT EVERY STEP
             </Typography>
-            <Typography id="platform-title" variant="h2" sx={{ fontSize: { xs: 34, md: 46 }, mt: 1, mb: 2 }}>
+            <Typography
+              id="platform-title"
+              variant="h2"
+              sx={{ fontSize: { xs: 34, md: 46 }, mt: 1, mb: 2 }}
+            >
               Better decisions start with a fuller picture.
             </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 620, lineHeight: 1.8 }}>
-              Credence brings the signals that matter together, so your team can spend less time chasing proof and more time building good partnerships.
+            <Typography
+              variant="body1"
+              color="text.secondary"
+              sx={{ maxWidth: 620, lineHeight: 1.8 }}
+            >
+              Credence brings the signals that matter together, so your team can
+              spend less time chasing proof and more time building good
+              partnerships.
             </Typography>
           </Box>
           <Box
@@ -433,14 +538,28 @@ export default function Home() {
             }}
           >
             {steps.map((step) => (
-              <Box key={step.number} sx={{ pt: 2.5, borderTop: "1px solid", borderColor: "divider" }}>
-                <Typography variant="overline" color="secondary.dark" sx={{ fontWeight: 800 }}>
+              <Box
+                key={step.number}
+                sx={{ pt: 2.5, borderTop: "1px solid", borderColor: "divider" }}
+              >
+                <Typography
+                  variant="overline"
+                  color="secondary.dark"
+                  sx={{ fontWeight: 800 }}
+                >
                   {step.number} / 03
                 </Typography>
-                <Typography variant="h5" sx={{ fontWeight: 750, mt: 2, mb: 1.5, maxWidth: 300 }}>
+                <Typography
+                  variant="h5"
+                  sx={{ fontWeight: 750, mt: 2, mb: 1.5, maxWidth: 300 }}
+                >
                   {step.title}
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8, maxWidth: 340 }}>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ lineHeight: 1.8, maxWidth: 340 }}
+                >
                   {step.description}
                 </Typography>
               </Box>
@@ -449,7 +568,12 @@ export default function Home() {
         </Container>
       </Box>
 
-      <Box component="section" id="how-it-works" aria-labelledby="principles-title" sx={{ bgcolor: "#173a31", color: "#fff", py: { xs: 8, md: 10 } }}>
+      <Box
+        component="section"
+        id="how-it-works"
+        aria-labelledby="principles-title"
+        sx={{ bgcolor: "#173a31", color: "#fff", py: { xs: 8, md: 10 } }}
+      >
         <Container maxWidth="lg">
           <Box
             sx={{
@@ -460,14 +584,33 @@ export default function Home() {
             }}
           >
             <Box>
-              <Typography variant="overline" sx={{ color: "#e6bd67", fontWeight: 800, letterSpacing: "0.1em" }}>
+              <Typography
+                variant="overline"
+                sx={{
+                  color: "#e6bd67",
+                  fontWeight: 800,
+                  letterSpacing: "0.1em",
+                }}
+              >
                 CONFIDENCE, NOT COMPLEXITY
               </Typography>
-              <Typography id="principles-title" variant="h2" sx={{ fontSize: { xs: 34, md: 46 }, mt: 1.5, mb: 2.5 }}>
+              <Typography
+                id="principles-title"
+                variant="h2"
+                sx={{ fontSize: { xs: 34, md: 46 }, mt: 1.5, mb: 2.5 }}
+              >
                 The right checks. A human-readable answer.
               </Typography>
-              <Typography variant="body1" sx={{ color: "rgba(255,255,255,.72)", maxWidth: 510, lineHeight: 1.8 }}>
-                From first review to ongoing monitoring, Credence makes trust easier to understand, share, and act on.
+              <Typography
+                variant="body1"
+                sx={{
+                  color: "rgba(255,255,255,.72)",
+                  maxWidth: 510,
+                  lineHeight: 1.8,
+                }}
+              >
+                From first review to ongoing monitoring, Credence makes trust
+                easier to understand, share, and act on.
               </Typography>
               <Button
                 component="a"
@@ -480,21 +623,46 @@ export default function Home() {
                 Meet your new trust workflow
               </Button>
             </Box>
-            <Stack spacing={0} divider={<Divider sx={{ borderColor: "rgba(255,255,255,.16)" }} />}>
+            <Stack
+              spacing={0}
+              divider={
+                <Divider sx={{ borderColor: "rgba(255,255,255,.16)" }} />
+              }
+            >
               {[
-                ["A steady signal", "Refreshable profiles keep pace as your relationships change."],
-                ["A shared language", "Clear evidence helps every team make consistent decisions."],
-                ["A considered process", "Privacy-conscious checks give people context, not just flags."],
+                [
+                  "A steady signal",
+                  "Refreshable profiles keep pace as your relationships change.",
+                ],
+                [
+                  "A shared language",
+                  "Clear evidence helps every team make consistent decisions.",
+                ],
+                [
+                  "A considered process",
+                  "Privacy-conscious checks give people context, not just flags.",
+                ],
               ].map(([title, detail], index) => (
-                <Stack key={title} direction="row" spacing={2.5} sx={{ py: 2.5 }}>
-                  <Typography variant="h6" sx={{ minWidth: 34, color: "#e6bd67", fontWeight: 700 }}>
+                <Stack
+                  key={title}
+                  direction="row"
+                  spacing={2.5}
+                  sx={{ py: 2.5 }}
+                >
+                  <Typography
+                    variant="h6"
+                    sx={{ minWidth: 34, color: "#e6bd67", fontWeight: 700 }}
+                  >
                     0{index + 1}
                   </Typography>
                   <Box>
                     <Typography variant="h6" sx={{ fontWeight: 750, mb: 0.5 }}>
                       {title}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: "rgba(255,255,255,.68)", lineHeight: 1.7 }}>
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "rgba(255,255,255,.68)", lineHeight: 1.7 }}
+                    >
                       {detail}
                     </Typography>
                   </Box>
@@ -505,17 +673,35 @@ export default function Home() {
         </Container>
       </Box>
 
-      <Box component="section" id="contact" aria-labelledby="contact-title" sx={{ py: { xs: 8, md: 11 } }}>
+      <Box
+        component="section"
+        id="contact"
+        aria-labelledby="contact-title"
+        sx={{ py: { xs: 8, md: 11 } }}
+      >
         <Container maxWidth="md">
           <Box sx={{ textAlign: "center", maxWidth: 740, mx: "auto" }}>
-            <Typography variant="overline" color="primary.main" sx={{ fontWeight: 800, letterSpacing: "0.1em" }}>
+            <Typography
+              variant="overline"
+              color="primary.main"
+              sx={{ fontWeight: 800, letterSpacing: "0.1em" }}
+            >
               YOUR NEXT GOOD PARTNERSHIP STARTS HERE
             </Typography>
-            <Typography id="contact-title" variant="h2" sx={{ fontSize: { xs: 34, md: 48 }, mt: 1.5, mb: 2 }}>
+            <Typography
+              id="contact-title"
+              variant="h2"
+              sx={{ fontSize: { xs: 34, md: 48 }, mt: 1.5, mb: 2 }}
+            >
               Make trust part of how you grow.
             </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8 }}>
-              Get a closer look at how Credence can bring clarity to your business relationships.
+            <Typography
+              variant="body1"
+              color="text.secondary"
+              sx={{ lineHeight: 1.8 }}
+            >
+              Get a closer look at how Credence can bring clarity to your
+              business relationships.
             </Typography>
             <Button
               component="a"
@@ -531,7 +717,10 @@ export default function Home() {
         </Container>
       </Box>
 
-      <Box component="footer" sx={{ borderTop: "1px solid", borderColor: "divider", bgcolor: "#fff" }}>
+      <Box
+        component="footer"
+        sx={{ borderTop: "1px solid", borderColor: "divider", bgcolor: "#fff" }}
+      >
         <Container maxWidth="lg">
           <Stack
             direction={{ xs: "column", sm: "row" }}
@@ -543,19 +732,37 @@ export default function Home() {
             }}
           >
             <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <LockRounded sx={{ color: "primary.main", fontSize: 17 }} />
+              <Image
+                src="/android-chrome-192x192.png"
+                alt=""
+                width={22}
+                height={22}
+                style={{ borderRadius: 3, objectFit: "cover" }}
+              />
               <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
                 credence
               </Typography>
-              <Typography variant="caption" color="text.secondary" sx={{ ml: 1 }}>
-                © {new Date().getFullYear()} Credence
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ ml: 1 }}
+              >
+                © Credence
               </Typography>
             </Stack>
             <Stack direction="row" spacing={3}>
-              <Box component="a" href="#platform" sx={{ color: "text.secondary", fontSize: 13 }}>
+              <Box
+                component="a"
+                href="#platform"
+                sx={{ color: "text.secondary", fontSize: 13 }}
+              >
                 Platform
               </Box>
-              <Box component="a" href="mailto:hello@credence.example" sx={{ color: "text.secondary", fontSize: 13 }}>
+              <Box
+                component="a"
+                href="mailto:hello@credence.example"
+                sx={{ color: "text.secondary", fontSize: 13 }}
+              >
                 Contact
               </Box>
             </Stack>
