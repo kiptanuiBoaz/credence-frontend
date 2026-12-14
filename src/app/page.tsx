@@ -1,11 +1,15 @@
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import ArrowOutwardRounded from "@mui/icons-material/ArrowOutwardRounded";
+import AssessmentRounded from "@mui/icons-material/AssessmentRounded";
+import CableRounded from "@mui/icons-material/CableRounded";
+import CampaignRounded from "@mui/icons-material/CampaignRounded";
 import CheckCircleRounded from "@mui/icons-material/CheckCircleRounded";
-import FingerprintRounded from "@mui/icons-material/FingerprintRounded";
-import GppGoodRounded from "@mui/icons-material/GppGoodRounded";
+import FactCheckRounded from "@mui/icons-material/FactCheckRounded";
+import GroupsRounded from "@mui/icons-material/GroupsRounded";
 import InsightsRounded from "@mui/icons-material/InsightsRounded";
 import LanguageRounded from "@mui/icons-material/LanguageRounded";
 import NorthEastRounded from "@mui/icons-material/NorthEastRounded";
+import PersonSearchRounded from "@mui/icons-material/PersonSearchRounded";
 import VerifiedRounded from "@mui/icons-material/VerifiedRounded";
 import Image from "next/image";
 import {
@@ -22,36 +26,89 @@ import {
 } from "@mui/material";
 
 const signals = [
-  { label: "Company registration", detail: "Verified", icon: GppGoodRounded },
-  { label: "Director identity", detail: "Verified", icon: FingerprintRounded },
-  { label: "Sanctions screening", detail: "Clear", icon: CheckCircleRounded },
+  { label: "Creator profile", detail: "Source-linked", icon: VerifiedRounded },
+  {
+    label: "Audience metrics",
+    detail: "Coverage shown",
+    icon: InsightsRounded,
+  },
+  {
+    label: "Audit findings",
+    detail: "Human reviewed",
+    icon: CheckCircleRounded,
+  },
 ];
 
 const steps = [
   {
     number: "01",
-    title: "Know who is on the other side.",
+    title: "Find creators who fit the brief.",
     description:
-      "Confirm the people and businesses behind every new relationship with checks that stay current.",
+      "Search by niche, geography, platform, language, audience size, and engagement using available data.",
   },
   {
     number: "02",
-    title: "See the whole picture.",
+    title: "Understand the evidence.",
     description:
-      "Bring ownership, compliance, and reputation signals into one clear, shareable profile.",
+      "Review creator profiles, content history, audience signals, and audit findings with sources and coverage visible.",
   },
   {
     number: "03",
-    title: "Move forward with confidence.",
+    title: "Bring research into the workflow.",
     description:
-      "Give every team a consistent view of risk, so good decisions never get stuck in a queue.",
+      "Build shortlists, manage campaigns, compare creators, and share evidence-backed reports with your team.",
+  },
+];
+
+const features = [
+  {
+    title: "Creator discovery",
+    description:
+      "Explore creators by niche, location, platform, language, audience, and engagement. Estimates stay clearly labeled.",
+    icon: PersonSearchRounded,
+    section: "discover",
+  },
+  {
+    title: "Creator profiles",
+    description:
+      "Bring public profiles, available account metrics, content history, and collection dates into one view.",
+    icon: GroupsRounded,
+    section: "creators",
+  },
+  {
+    title: "Evidence-backed audits",
+    description:
+      "Review data coverage, source links, confidence, and findings that remain advisory until a person reviews them.",
+    icon: FactCheckRounded,
+    section: "audits",
+  },
+  {
+    title: "Campaign workspaces",
+    description:
+      "Keep shortlists, creator assignments, campaign stages, and performance notes together for your team.",
+    icon: CampaignRounded,
+    section: "campaigns",
+  },
+  {
+    title: "Reports and comparisons",
+    description:
+      "Share creator comparisons and intelligence reports with evidence, data freshness, and limitations attached.",
+    icon: AssessmentRounded,
+    section: "reports",
+  },
+  {
+    title: "Authorized integrations",
+    description:
+      "Connect approved sources, review permissions, and keep synchronization health visible in the workspace.",
+    icon: CableRounded,
+    section: "integrations",
   },
 ];
 
 function TrustProfile() {
   return (
     <Box
-      aria-label="Example Credence business verification profile"
+      aria-label="Example Credence creator intelligence profile"
       sx={{
         position: "relative",
         maxWidth: 520,
@@ -100,14 +157,17 @@ function TrustProfile() {
             </Avatar>
             <Box>
               <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
-                Northstar Logistics
+                Nia Wanjiku
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                Business profile · Updated today
+                @nia.builds · Nairobi, Kenya
               </Typography>
             </Box>
           </Stack>
-          <VerifiedRounded color="success" aria-label="Verified business" />
+          <VerifiedRounded
+            color="success"
+            aria-label="Verified creator profile"
+          />
         </Stack>
 
         <Divider />
@@ -140,39 +200,39 @@ function TrustProfile() {
               }}
             >
               <Typography variant="h4" sx={{ fontWeight: 800, lineHeight: 1 }}>
-                91
+                94%
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                trust score
+                data confidence
               </Typography>
             </Stack>
           </Box>
           <Box sx={{ width: "100%" }}>
             <Chip
               icon={<CheckCircleRounded />}
-              label="Strong standing"
+              label="Evidence available"
               color="success"
               size="small"
               sx={{ mb: 1 }}
             />
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-              A clear profile, built from reliable sources and refreshed as
-              things change.
+              Profile and audience information with source coverage shown up
+              front.
             </Typography>
             <Stack
               direction="row"
               sx={{ justifyContent: "space-between", mb: 0.75 }}
             >
               <Typography variant="caption" color="text.secondary">
-                Profile confidence
+                Audience engagement
               </Typography>
               <Typography variant="caption" sx={{ fontWeight: 800 }}>
-                91%
+                5.8%
               </Typography>
             </Stack>
             <LinearProgress
               variant="determinate"
-              value={91}
+              value={94}
               sx={{ height: 6, borderRadius: 5, bgcolor: "#e8eee7" }}
             />
           </Box>
@@ -235,10 +295,10 @@ function TrustProfile() {
             color="text.secondary"
             sx={{ display: "block" }}
           >
-            Risk signals
+            Data coverage
           </Typography>
           <Typography variant="body2" sx={{ fontWeight: 800 }}>
-            All looking good
+            Sources linked
           </Typography>
         </Box>
         <CheckCircleRounded color="success" fontSize="small" />
@@ -325,14 +385,21 @@ export default function Home() {
                 How it works
               </Box>
               <Button
-                component="a"
                 href="/sign-in"
+                variant="text"
+                color="primary"
+                size="small"
+              >
+                Sign in
+              </Button>
+              <Button
+                href="/sign-up"
                 variant="contained"
                 color="primary"
                 size="small"
                 endIcon={<ArrowOutwardRounded />}
               >
-                Sign in
+                Sign up
               </Button>
             </Stack>
           </Stack>
@@ -361,7 +428,7 @@ export default function Home() {
           >
             <Box sx={{ maxWidth: 570, position: "relative", zIndex: 1 }}>
               <Chip
-                label="BUSINESS TRUST, MADE CLEAR"
+                label="CREATOR INTELLIGENCE, GROUNDED IN EVIDENCE"
                 size="small"
                 sx={{
                   mb: 2.5,
@@ -381,7 +448,7 @@ export default function Home() {
                   mb: 2.5,
                 }}
               >
-                Trust that moves business forward.
+                Find the right creators. See the evidence.
               </Typography>
               <Typography
                 variant="h6"
@@ -393,8 +460,8 @@ export default function Home() {
                   lineHeight: 1.65,
                 }}
               >
-                Know who you work with. Make confident decisions. Build
-                relationships that last.
+                Discover relevant creators, understand audience signals, and
+                bring every recommendation back to its source.
               </Typography>
               <Stack
                 direction={{ xs: "column", sm: "row" }}
@@ -402,13 +469,15 @@ export default function Home() {
                 sx={{ mt: 3.5 }}
               >
                 <Button
-                  component="a"
-                  href="/sign-in"
+                  href="/sign-up"
                   variant="contained"
                   size="large"
                   endIcon={<ArrowForwardRounded />}
                 >
-                  Open demo workspace
+                  Create a demo workspace
+                </Button>
+                <Button href="/sign-in" variant="outlined" size="large">
+                  Sign in
                 </Button>
                 <Button
                   component="a"
@@ -417,7 +486,7 @@ export default function Home() {
                   size="large"
                   color="inherit"
                 >
-                  Explore the platform
+                  Explore features
                 </Button>
               </Stack>
               <Stack
@@ -452,7 +521,7 @@ export default function Home() {
                   ))}
                 </Stack>
                 <Typography variant="caption" color="text.secondary">
-                  Built for teams where trust matters.
+                  Built for research teams, campaign managers, and creators.
                 </Typography>
               </Stack>
             </Box>
@@ -477,14 +546,13 @@ export default function Home() {
               color="text.secondary"
               sx={{ fontWeight: 700 }}
             >
-              A CLEARER STANDARD FOR
+              ONE WORKSPACE FOR
             </Typography>
             {[
-              ["NORTHSTAR", "#243b33"],
-              ["fieldwork", "#62765b"],
-              ["KIN + CO.", "#414b44"],
-              ["MERIDIAN", "#9b7836"],
-              ["goodwell", "#366a5a"],
+              ["Research teams", "#243b33"],
+              ["Campaign managers", "#62765b"],
+              ["Influencer auditors", "#414b44"],
+              ["Creators", "#366a5a"],
             ].map(([name, color]) => (
               <Typography
                 key={name}
@@ -511,59 +579,65 @@ export default function Home() {
               color="primary.main"
               sx={{ fontWeight: 800, letterSpacing: "0.1em" }}
             >
-              CLARITY AT EVERY STEP
+              THE CREATOR INTELLIGENCE WORKSPACE
             </Typography>
             <Typography
               id="platform-title"
               variant="h2"
               sx={{ fontSize: { xs: 34, md: 46 }, mt: 1, mb: 2 }}
             >
-              Better decisions start with a fuller picture.
+              From first search to client-ready report.
             </Typography>
             <Typography
               variant="body1"
               color="text.secondary"
               sx={{ maxWidth: 620, lineHeight: 1.8 }}
             >
-              Credence brings the signals that matter together, so your team can
-              spend less time chasing proof and more time building good
-              partnerships.
+              One role-aware workspace for creator research, due diligence,
+              campaign planning, and sharing findings with the people who need
+              them.
             </Typography>
           </Box>
           <Box
             sx={{
               display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
-              gap: { xs: 4, md: 5 },
+              gridTemplateColumns: {
+                xs: "1fr",
+                sm: "repeat(2, 1fr)",
+                lg: "repeat(3, 1fr)",
+              },
+              columnGap: { xs: 3, md: 5 },
+              rowGap: { xs: 4, md: 5 },
             }}
           >
-            {steps.map((step) => (
-              <Box
-                key={step.number}
-                sx={{ pt: 2.5, borderTop: "1px solid", borderColor: "divider" }}
-              >
-                <Typography
-                  variant="overline"
-                  color="secondary.dark"
-                  sx={{ fontWeight: 800 }}
+            {features.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <Box
+                  key={feature.title}
+                  sx={{
+                    pt: 2.5,
+                    borderTop: "1px solid",
+                    borderColor: "divider",
+                  }}
                 >
-                  {step.number} / 03
-                </Typography>
-                <Typography
-                  variant="h5"
-                  sx={{ fontWeight: 750, mt: 2, mb: 1.5, maxWidth: 300 }}
-                >
-                  {step.title}
-                </Typography>
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ lineHeight: 1.8, maxWidth: 340 }}
-                >
-                  {step.description}
-                </Typography>
-              </Box>
-            ))}
+                  <Icon sx={{ color: "primary.main", fontSize: 24, mb: 1.5 }} />
+                  <Typography
+                    variant="h6"
+                    sx={{ fontWeight: 750, mb: 1.25, maxWidth: 300 }}
+                  >
+                    {feature.title}
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ lineHeight: 1.8, maxWidth: 340 }}
+                  >
+                    {feature.description}
+                  </Typography>
+                </Box>
+              );
+            })}
           </Box>
         </Container>
       </Box>
@@ -592,14 +666,14 @@ export default function Home() {
                   letterSpacing: "0.1em",
                 }}
               >
-                CONFIDENCE, NOT COMPLEXITY
+                CLEAR EVIDENCE, HUMAN OVERSIGHT
               </Typography>
               <Typography
                 id="principles-title"
                 variant="h2"
                 sx={{ fontSize: { xs: 34, md: 46 }, mt: 1.5, mb: 2.5 }}
               >
-                The right checks. A human-readable answer.
+                Useful signals, without pretending to know more than the data.
               </Typography>
               <Typography
                 variant="body1"
@@ -609,18 +683,18 @@ export default function Home() {
                   lineHeight: 1.8,
                 }}
               >
-                From first review to ongoing monitoring, Credence makes trust
-                easier to understand, share, and act on.
+                Separate verified facts, calculated metrics, estimates, and AI
+                interpretations. Keep source context and review controls close
+                to every consequential finding.
               </Typography>
               <Button
-                component="a"
-                href="#contact"
+                href="/sign-up"
                 variant="contained"
                 color="secondary"
                 endIcon={<ArrowOutwardRounded />}
                 sx={{ mt: 3.5 }}
               >
-                Meet your new trust workflow
+                Create a demo workspace
               </Button>
             </Box>
             <Stack
@@ -629,22 +703,9 @@ export default function Home() {
                 <Divider sx={{ borderColor: "rgba(255,255,255,.16)" }} />
               }
             >
-              {[
-                [
-                  "A steady signal",
-                  "Refreshable profiles keep pace as your relationships change.",
-                ],
-                [
-                  "A shared language",
-                  "Clear evidence helps every team make consistent decisions.",
-                ],
-                [
-                  "A considered process",
-                  "Privacy-conscious checks give people context, not just flags.",
-                ],
-              ].map(([title, detail], index) => (
+              {steps.map((step) => (
                 <Stack
-                  key={title}
+                  key={step.number}
                   direction="row"
                   spacing={2.5}
                   sx={{ py: 2.5 }}
@@ -653,17 +714,17 @@ export default function Home() {
                     variant="h6"
                     sx={{ minWidth: 34, color: "#e6bd67", fontWeight: 700 }}
                   >
-                    0{index + 1}
+                    {step.number}
                   </Typography>
                   <Box>
                     <Typography variant="h6" sx={{ fontWeight: 750, mb: 0.5 }}>
-                      {title}
+                      {step.title}
                     </Typography>
                     <Typography
                       variant="body2"
                       sx={{ color: "rgba(255,255,255,.68)", lineHeight: 1.7 }}
                     >
-                      {detail}
+                      {step.description}
                     </Typography>
                   </Box>
                 </Stack>
@@ -686,33 +747,49 @@ export default function Home() {
               color="primary.main"
               sx={{ fontWeight: 800, letterSpacing: "0.1em" }}
             >
-              YOUR NEXT GOOD PARTNERSHIP STARTS HERE
+              START WITH THE FULL RESEARCH WORKFLOW
             </Typography>
             <Typography
               id="contact-title"
               variant="h2"
               sx={{ fontSize: { xs: 34, md: 48 }, mt: 1.5, mb: 2 }}
             >
-              Make trust part of how you grow.
+              See how Credence fits your team.
             </Typography>
             <Typography
               variant="body1"
               color="text.secondary"
               sx={{ lineHeight: 1.8 }}
             >
-              Get a closer look at how Credence can bring clarity to your
-              business relationships.
+              Create a demo workspace, choose a role, and explore the tools for
+              discovery, audits, campaigns, and reporting.
             </Typography>
-            <Button
-              component="a"
-              href="mailto:hello@credence.example"
-              variant="contained"
-              size="large"
-              endIcon={<NorthEastRounded />}
-              sx={{ mt: 3.5 }}
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={1.5}
+              sx={{ mt: 3.5, justifyContent: "center" }}
             >
-              Start a conversation
-            </Button>
+              <Button
+                href="/sign-up"
+                variant="contained"
+                size="large"
+                endIcon={<ArrowForwardRounded />}
+              >
+                Sign up for the demo
+              </Button>
+              <Button href="/sign-in" variant="outlined" size="large">
+                Sign in
+              </Button>
+              <Button
+                component="a"
+                href="mailto:hello@credence.example"
+                variant="text"
+                size="large"
+                endIcon={<NorthEastRounded />}
+              >
+                Contact us
+              </Button>
+            </Stack>
           </Box>
         </Container>
       </Box>
