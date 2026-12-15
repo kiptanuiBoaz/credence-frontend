@@ -10,54 +10,110 @@ import {
   Box,
   Button,
   Container,
-  FormControl,
-  FormHelperText,
-  InputLabel,
-  MenuItem,
   Paper,
-  Select,
   TextField,
   Typography,
 } from "@mui/material";
-import {
-  DemoRole,
-  demoRoles,
-  roleDetails,
-  roleLabels,
-  sessionChangeEvent,
-  sessionStorageKey,
-} from "@/lib/demo-auth";
-import { Stack } from "@/components/flex-stack";
+import { useAllauthSignup } from "@/hooks/queries/useAllauthSignup";
+import { useVerifyEmail } from "@/hooks/queries/useVerifyEmail";
+import { useResendVerificationCode } from "@/hooks/queries/useResendVerificationCode";
+import { useAllauthLogout } from "@/hooks/queries/useAllauthLogout";
+import type { TAuthStatus } from "@/types/api.types";
+import { sessionChangeEvent, sessionStorageKey } from "@/services/demo-auth";
+import { SocialAuthButtons } from "@/components/SocialAuthButtons";
+import { Stack } from "@/components/common/Stack";
 
 export default function SignUpPage() {
   const router = useRouter();
-  const [name, setName] = useState("");
+  const signupMutation = useAllauthSignup();
+  const verifyEmailMutation = useVerifyEmail();
+  const resendMutation = useResendVerificationCode();
+  const logoutMutation = useAllauthLogout();
+  const [step, setStep] = useState<"credentials" | "verify">("credentials");
+  const [alreadyAuthenticated, setAlreadyAuthenticated] = useState(false);
   const [email, setEmail] = useState("");
-  const [organization, setOrganization] = useState("");
-  const [role, setRole] = useState<DemoRole>(DemoRole.ORGANIZATION_OWNER);
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [code, setCode] = useState("");
+  const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
-  function createDemoWorkspace(event: FormEvent<HTMLFormElement>) {
+  async function createAccount(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (
-      !name.trim() ||
-      !email.trim() ||
-      (role !== DemoRole.CREATOR && !organization.trim())
-    ) {
-      setError("Complete each required field to continue.");
+    if (!email.trim() || password.length < 8) {
+      setError("Enter an email and a password with at least 8 characters.");
       return;
     }
+    if (password !== confirmPassword) {
+      setError("The passwords do not match.");
+      return;
+    }
+    setError("");
+    try {
+      const result = (await signupMutation.mutateAsync({
+        email: email.trim(),
+        password,
+      })) as TAuthStatus;
+      if (result.status === 409) {
+        setAlreadyAuthenticated(true);
+        setNotice(
+          "This browser is already signed in. Continue with that account or sign out to create a different one.",
+        );
+        return;
+      }
+      setStep("verify");
+      setNotice(`We sent a verification code to ${email.trim()}.`);
+    } catch (caught) {
+      setError(
+        caught instanceof Error
+          ? caught.message
+          : "Unable to create your account.",
+      );
+    }
+  }
 
-    const session = {
-      name: name.trim(),
-      email: email.trim(),
-      role,
-      organization:
-        role === DemoRole.CREATOR ? "Independent creator" : organization.trim(),
-    };
-    window.localStorage.setItem(sessionStorageKey, JSON.stringify(session));
-    window.dispatchEvent(new Event(sessionChangeEvent));
-    router.replace(`/workspace/${roleDetails[role].home}`);
+  async function verifyAccount(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!/^\d{6}$/.test(code)) {
+      setError("Enter the six-digit code from your email.");
+      return;
+    }
+    setError("");
+    try {
+      await verifyEmailMutation.mutateAsync(code);
+      router.replace("/onboarding");
+    } catch (caught) {
+      setError(
+        caught instanceof Error ? caught.message : "Invalid verification code.",
+      );
+    }
+  }
+
+  async function resendCode() {
+    setError("");
+    try {
+      await resendMutation.mutateAsync();
+      setNotice("A new verification code is on its way.");
+    } catch (caught) {
+      setError(
+        caught instanceof Error ? caught.message : "Unable to resend the code.",
+      );
+    }
+  }
+
+  async function signOutForNewAccount() {
+    try {
+      await logoutMutation.mutateAsync();
+      window.localStorage.removeItem(sessionStorageKey);
+      window.dispatchEvent(new Event(sessionChangeEvent));
+      setAlreadyAuthenticated(false);
+      setNotice("Signed out. You can now create a different account.");
+      setError("");
+    } catch (caught) {
+      setError(
+        caught instanceof Error ? caught.message : "Unable to sign out.",
+      );
+    }
   }
 
   return (
@@ -95,85 +151,128 @@ export default function SignUpPage() {
             color="primary.main"
             sx={{ fontWeight: 800 }}
           >
-            DEMO ACCESS
+            {step === "credentials" ? "STEP 1 OF 3" : "STEP 2 OF 3"}
           </Typography>
           <Typography variant="h4" sx={{ fontWeight: 800, mt: 0.5, mb: 0.7 }}>
-            Create a demo workspace
+            {step === "credentials"
+              ? "Create your Credence account"
+              : "Verify your email"}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-            Choose a role and explore the workspace built for it.
+            {step === "credentials"
+              ? "Start with your sign-in. You will choose an organization or creator workspace after verification."
+              : "Enter the six-digit code in the email we sent you."}
           </Typography>
 
+          {notice && (
+            <Alert severity="success" sx={{ mb: 2 }}>
+              {notice}
+            </Alert>
+          )}
           {error && (
             <Alert severity="error" sx={{ mb: 2 }}>
               {error}
             </Alert>
           )}
+          {alreadyAuthenticated && (
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={1}
+              sx={{ mb: 2 }}
+            >
+              <Button
+                variant="contained"
+                onClick={() => router.replace("/onboarding")}
+              >
+                Continue with this account
+              </Button>
+              <Button
+                variant="outlined"
+                onClick={signOutForNewAccount}
+                disabled={logoutMutation.isPending}
+              >
+                Sign out and use another account
+              </Button>
+            </Stack>
+          )}
 
-          <Box component="form" onSubmit={createDemoWorkspace} noValidate>
-            <Stack spacing={2.2}>
-              <TextField
-                label="Your name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                autoComplete="name"
-                fullWidth
-                required
-              />
-              <TextField
-                label="Work email"
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                autoComplete="email"
-                fullWidth
-                required
-              />
-              {role !== DemoRole.CREATOR && (
+          {step === "credentials" ? (
+            <Box component="form" onSubmit={createAccount} noValidate>
+              <Stack spacing={2.2}>
+                <SocialAuthButtons />
                 <TextField
-                  label="Organization name"
-                  value={organization}
-                  onChange={(event) => setOrganization(event.target.value)}
-                  autoComplete="organization"
+                  label="Email"
+                  type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  autoComplete="email"
                   fullWidth
                   required
                 />
-              )}
-              <FormControl fullWidth>
-                <InputLabel id="signup-role-label">Explore as</InputLabel>
-                <Select
-                  labelId="signup-role-label"
-                  value={role}
-                  label="Explore as"
-                  onChange={(event) => setRole(event.target.value as DemoRole)}
+                <TextField
+                  label="Password"
+                  type="password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  autoComplete="new-password"
+                  fullWidth
+                  required
+                />
+                <TextField
+                  label="Confirm password"
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  autoComplete="new-password"
+                  fullWidth
+                  required
+                />
+                <Button
+                  type="submit"
+                  variant="contained"
+                  size="large"
+                  endIcon={<ArrowForwardRounded />}
+                  disabled={signupMutation.isPending}
                 >
-                  {demoRoles.map((demoRole) => (
-                    <MenuItem key={demoRole} value={demoRole}>
-                      {roleLabels[demoRole]}
-                    </MenuItem>
-                  ))}
-                </Select>
-                <FormHelperText>{roleDetails[role].description}</FormHelperText>
-              </FormControl>
-              <Button
-                type="submit"
-                variant="contained"
-                size="large"
-                endIcon={<ArrowForwardRounded />}
-              >
-                Create demo workspace
-              </Button>
-            </Stack>
-          </Box>
-
-          <Typography
-            variant="caption"
-            color="text.secondary"
-            sx={{ display: "block", mt: 2.5 }}
-          >
-            Demo only: this creates a browser session for the selected role. No
-            production account or password is created or stored.
-          </Typography>
+                  Send verification code
+                </Button>
+              </Stack>
+            </Box>
+          ) : (
+            <Box component="form" onSubmit={verifyAccount} noValidate>
+              <Stack spacing={2.2}>
+                <TextField
+                  label="Six-digit code"
+                  value={code}
+                  onChange={(event) =>
+                    setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
+                  }
+                  autoComplete="one-time-code"
+                  slotProps={{
+                    htmlInput: { inputMode: "numeric", maxLength: 6 },
+                  }}
+                  fullWidth
+                  required
+                />
+                <Button
+                  type="submit"
+                  variant="contained"
+                  size="large"
+                  endIcon={<ArrowForwardRounded />}
+                  disabled={verifyEmailMutation.isPending}
+                >
+                  Verify email
+                </Button>
+                <Button
+                  variant="text"
+                  disabled={resendMutation.isPending}
+                  onClick={resendCode}
+                >
+                  Resend code
+                </Button>
+              </Stack>
+            </Box>
+          )}
         </Paper>
       </Container>
     </Box>

@@ -1,14 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { OrganizationOwnerWorkspace } from "@/components/organization-owner/workspace";
-import { ResearchAnalystWorkspace } from "@/components/research-analyst/workspace";
-import { CampaignManagerWorkspace } from "@/components/campaign-manager/workspace";
-import { InfluencerAuditorWorkspace } from "@/components/influencer-auditor/workspace";
-import { CreatorWorkspace } from "@/components/creator/workspace";
-import { PlatformAdminWorkspace } from "@/components/platform-admin/workspace";
-import { useDemoSession } from "@/components/workspace-guard";
-import { DemoRole } from "@/lib/demo-auth";
+import { OrganizationOwnerWorkspace } from "@/components/organization-owner/OrganizationOwnerWorkspace";
+import { ResearchAnalystWorkspace } from "@/components/research-analyst/ResearchAnalystWorkspace";
+import { CampaignManagerWorkspace } from "@/components/campaign-manager/CampaignManagerWorkspace";
+import { InfluencerAuditorWorkspace } from "@/components/influencer-auditor/InfluencerAuditorWorkspace";
+import { CreatorWorkspace } from "@/components/creator/CreatorWorkspace";
+import { PlatformAdminWorkspace } from "@/components/platform-admin/PlatformAdminWorkspace";
+import { useDemoSession } from "@/components/WorkspaceGuard";
+import { DemoRole } from "@/services/demo-auth";
 
 export default function WorkspaceSectionPage() {
   const pathname = usePathname();

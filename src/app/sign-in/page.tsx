@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import CheckCircleRounded from "@mui/icons-material/CheckCircleRounded";
-import LockOutlined from "@mui/icons-material/LockOutlined";
 import ShieldOutlined from "@mui/icons-material/ShieldOutlined";
 import TrendingUpRounded from "@mui/icons-material/TrendingUpRounded";
 import {
@@ -15,51 +16,110 @@ import {
   Chip,
   Container,
   Divider,
-  FormControl,
-  FormHelperText,
-  InputAdornment,
-  InputLabel,
-  MenuItem,
   Paper,
-  Select,
   TextField,
   Typography,
 } from "@mui/material";
-import {
-  demoRoles,
-  DemoRole,
-  roleDetails,
-  roleLabels,
-  sessionChangeEvent,
-  sessionStorageKey,
-} from "@/lib/demo-auth";
-import { Stack } from "@/components/flex-stack";
+import { useAllauthLogin } from "@/hooks/queries/useAllauthLogin";
+import { useCreateOrganization } from "@/hooks/queries/useCreateOrganization";
+import { useUpdateCreatorProfile } from "@/hooks/queries/useUpdateCreatorProfile";
+import { fetchOnboarding } from "@/hooks/queries/useOnboarding";
+import { useAcceptInvitation } from "@/hooks/queries/useAcceptInvitation";
+import { useVerifyEmail } from "@/hooks/queries/useVerifyEmail";
+import { useResendVerificationCode } from "@/hooks/queries/useResendVerificationCode";
+import { queryKeys } from "@/hooks/queries/query-keys";
+import { completeWorkspaceAuth } from "@/services/complete-auth";
+import { SocialAuthButtons } from "@/components/SocialAuthButtons";
+import { Stack } from "@/components/common/Stack";
 
 export default function SignInPage() {
   const router = useRouter();
-  const [role, setRole] = useState<DemoRole>(DemoRole.ORGANIZATION_OWNER);
-  const [email, setEmail] = useState("maya@northstar.agency");
-  const [password, setPassword] = useState("credence-demo");
+  const queryClient = useQueryClient();
+  const loginMutation = useAllauthLogin();
+  const createOrganization = useCreateOrganization();
+  const updateCreatorProfile = useUpdateCreatorProfile();
+  const acceptInvitation = useAcceptInvitation();
+  const verifyEmail = useVerifyEmail();
+  const resendCode = useResendVerificationCode();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
+  const [pendingVerification, setPendingVerification] = useState(false);
+  const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
-  function signIn(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!email.trim() || !password) {
-      setError("Enter an email and password to continue.");
+  async function continueAfterAuthentication() {
+    const invitation = new URLSearchParams(window.location.search).get(
+      "invite",
+    );
+    if (invitation) await acceptInvitation.mutateAsync(invitation);
+    const onboarding = await queryClient.fetchQuery({
+      queryKey: queryKeys.onboarding,
+      queryFn: fetchOnboarding,
+      staleTime: 0,
+    });
+    if (!onboarding.intent) {
+      router.replace("/onboarding");
       return;
     }
+    const home = await completeWorkspaceAuth(
+      queryClient,
+      { flow: "signin", accountKind: onboarding.intent },
+      {
+        createOrganization: createOrganization.mutateAsync,
+        updateCreatorProfile: updateCreatorProfile.mutateAsync,
+      },
+    );
+    router.replace(`/workspace/${home}`);
+  }
 
-    const name = role === DemoRole.CREATOR ? "Nia Wanjiku" : "Maya Kamau";
-    const session = {
-      email: email.trim(),
-      name,
-      role,
-      organization:
-        role === DemoRole.CREATOR ? "Independent creator" : "Northstar Agency",
-    };
-    window.localStorage.setItem(sessionStorageKey, JSON.stringify(session));
-    window.dispatchEvent(new Event(sessionChangeEvent));
-    router.replace(`/workspace/${roleDetails[role].home}`);
+  async function signIn(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!email.trim() || !password) {
+      setError("Enter your email and password to continue.");
+      return;
+    }
+    try {
+      const authResult = (await loginMutation.mutateAsync({
+        email: email.trim(),
+        password,
+      })) as { status?: number };
+      if (authResult.status === 401) {
+        setPendingVerification(true);
+        setNotice(`Verify the six-digit code sent to ${email.trim()}.`);
+        return;
+      }
+      await continueAfterAuthentication();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Unable to sign in.");
+    }
+  }
+
+  async function verifyExistingAccount(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!/^\d{6}$/.test(code)) {
+      setError("Enter the six-digit code from your email.");
+      return;
+    }
+    try {
+      await verifyEmail.mutateAsync(code);
+      await continueAfterAuthentication();
+    } catch (caught) {
+      setError(
+        caught instanceof Error ? caught.message : "Invalid verification code.",
+      );
+    }
+  }
+
+  async function resendLoginCode() {
+    try {
+      await resendCode.mutateAsync();
+      setNotice("A new verification code is on its way.");
+    } catch (caught) {
+      setError(
+        caught instanceof Error ? caught.message : "Unable to resend the code.",
+      );
+    }
   }
 
   return (
@@ -180,100 +240,107 @@ export default function SignInPage() {
               WELCOME BACK
             </Typography>
             <Typography variant="h4" sx={{ fontWeight: 800, mt: 0.5, mb: 0.7 }}>
-              Sign in to Credence
+              {pendingVerification
+                ? "Verify your email"
+                : "Sign in to Credence"}
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-              Use a demo role to explore its workspace and access boundaries.
+              {pendingVerification
+                ? "Complete email verification before opening your workspace."
+                : "Continue with your Credence account to open your workspace."}
             </Typography>
 
+            {notice && (
+              <Alert severity="info" sx={{ mb: 2 }}>
+                {notice}
+              </Alert>
+            )}
             {error && (
               <Alert severity="error" sx={{ mb: 2 }}>
                 {error}
               </Alert>
             )}
 
-            <Box component="form" onSubmit={signIn} noValidate>
-              <Stack spacing={2.2}>
-                <TextField
-                  label="Work email"
-                  type="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  autoComplete="username"
-                  fullWidth
-                  required
-                />
-                <TextField
-                  label="Password"
-                  type="password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  autoComplete="current-password"
-                  fullWidth
-                  required
-                  slotProps={{
-                    input: {
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <LockOutlined
-                            sx={{ fontSize: 18, color: "#7b8881" }}
-                          />
-                        </InputAdornment>
-                      ),
-                    },
-                  }}
-                />
-                <FormControl fullWidth>
-                  <InputLabel id="demo-role-label">Preview as</InputLabel>
-                  <Select
-                    labelId="demo-role-label"
-                    value={role}
-                    label="Preview as"
+            {pendingVerification ? (
+              <Box component="form" onSubmit={verifyExistingAccount} noValidate>
+                <Stack spacing={2.2}>
+                  <TextField
+                    label="Six-digit code"
+                    value={code}
                     onChange={(event) =>
-                      setRole(event.target.value as DemoRole)
+                      setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
+                    }
+                    autoComplete="one-time-code"
+                    slotProps={{
+                      htmlInput: { inputMode: "numeric", maxLength: 6 },
+                    }}
+                    fullWidth
+                    required
+                  />
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    size="large"
+                    disabled={verifyEmail.isPending}
+                  >
+                    Verify and continue
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="text"
+                    onClick={resendLoginCode}
+                    disabled={resendCode.isPending}
+                  >
+                    Resend code
+                  </Button>
+                </Stack>
+              </Box>
+            ) : (
+              <Box component="form" onSubmit={signIn} noValidate>
+                <Stack spacing={2.2}>
+                  <SocialAuthButtons />
+                  <TextField
+                    label="Email"
+                    type="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    autoComplete="email"
+                    fullWidth
+                    required
+                  />
+                  <TextField
+                    label="Password"
+                    type="password"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    autoComplete="current-password"
+                    fullWidth
+                    required
+                  />
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    size="large"
+                    endIcon={<ArrowForwardRounded />}
+                    sx={{ mt: 0.5 }}
+                    disabled={
+                      loginMutation.isPending ||
+                      createOrganization.isPending ||
+                      updateCreatorProfile.isPending
                     }
                   >
-                    {demoRoles.map((demoRole) => (
-                      <MenuItem key={demoRole} value={demoRole}>
-                        {roleLabels[demoRole]}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                  <FormHelperText>
-                    {roleDetails[role].description}
-                  </FormHelperText>
-                </FormControl>
-                <Button
-                  type="submit"
-                  variant="contained"
-                  size="large"
-                  endIcon={<ArrowForwardRounded />}
-                  sx={{ mt: 0.5 }}
-                >
-                  Continue to workspace
-                </Button>
-              </Stack>
-            </Box>
+                    Sign in
+                  </Button>
+                </Stack>
+              </Box>
+            )}
 
-            <Divider sx={{ my: 2.5 }}>
-              <Typography variant="caption" color="text.secondary">
-                DEMO ACCESS
-              </Typography>
-            </Divider>
             <Typography
               variant="caption"
               color="text.secondary"
               sx={{ display: "block" }}
             >
-              Any non-empty email and password will work. No account is created.
-            </Typography>
-            <Typography
-              variant="caption"
-              color="text.secondary"
-              sx={{ display: "block", mt: 2 }}
-            >
-              Role selection is for UI preview only. Production access must be
-              enforced by authenticated server routes and APIs.
+              New to Credence? <Link href="/sign-up">Create an account</Link>
             </Typography>
           </Paper>
         </Box>

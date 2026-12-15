@@ -837,6 +837,20 @@ export default function Home() {
               </Box>
               <Box
                 component="a"
+                href="/terms"
+                sx={{ color: "text.secondary", fontSize: 13 }}
+              >
+                Terms
+              </Box>
+              <Box
+                component="a"
+                href="/privacy"
+                sx={{ color: "text.secondary", fontSize: 13 }}
+              >
+                Privacy
+              </Box>
+              <Box
+                component="a"
                 href="mailto:hello@credence.example"
                 sx={{ color: "text.secondary", fontSize: 13 }}
               >

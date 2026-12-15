@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { WorkspaceGuard } from "@/components/workspace-guard";
+import { WorkspaceGuard } from "@/components/WorkspaceGuard";
 
 export default function WorkspaceLayout({
   children,

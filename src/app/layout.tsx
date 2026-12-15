@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
-import "./globals.css";
-import { Providers } from "./providers";
+import "../styles/globals.css";
+import { Providers } from "./Providers";
 
 export const metadata: Metadata = {
   title: "Credence | Trust, verified",
